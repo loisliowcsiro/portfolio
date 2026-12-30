@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lois Liow — Robotics Design Engineer</title>
+<link rel="stylesheet" href="style.css"></head>
+<body id="top" class="home"><header><nav aria-label="Portfolio"><a href="projects/index.html">Projects</a><a href="publications/index.html">Publications</a><a href="education/index.html">About Me</a><a href="art-photography/index.html">Art&amp;Photography</a><a href="contact/index.html">Contact</a></nav></header>
+<main><video muted playsinline loop preload="metadata" aria-hidden="true" poster="assets/poster.webp" src="assets/leg.mp4"></video>
+<div><h1>LOIS LIOW</h1><p>Robotics Design Engineer</p></div>
+<button hidden aria-label="Play animation">▶</button>
+<script>
+const v=document.querySelector('video'),b=document.querySelector('button');
+function sync(){b.hidden=false;b.textContent=v.paused?'▶':'Ⅱ';b.setAttribute('aria-label',(v.paused?'Play':'Pause')+' animation')}
+v.onplay=v.onpause=sync;b.onclick=()=>v.paused?v.play().catch(sync):v.pause();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(sync);else sync();
+</script></main></body></html>
